@@ -1,24 +1,51 @@
-import { useState } from 'react'
-import { CountDownTimer } from './components/CountDownTimer'
+﻿import React, { useState } from "react";
 
-export function App() {
-  const [showTimer, setShowTimer] = useState(false)
+// ---- Componente ----
+function App() {
+  // 10) Variables base
+  const priceInitial = 400;
+  const listPrice = [100, 200, 300, 500];
 
-  const handleFinish = () => {
-    setShowTimer((prev) => !prev)
-    alert('El temporizador ha finalizado!')
-  }
+  // 11) Estados
+  const [ofert, setOfert] = useState(0);
+  const [isOn, setIsOn] = useState(false);
 
-  const handleUnmount = (data) => {
-    console.log(data.message)
-  }
+  // 12) Lógica de oferta
+  const handleOfertPrice = (price) => {
+    setOfert(price);
+    if (price >= priceInitial - 100) {
+      setIsOn(true);   // aceptada
+    } else {
+      setIsOn(false);  // rechazada
+    }
+  };
 
+  // 1314) UI
   return (
-    <>
-      <h1>Aplicación de Temporizador</h1>
-      <button onClick={() => setShowTimer((prev) => !prev)}>
-        empezar quiz
-      </button>
-    </>
-  )
+    <div style={{ padding: 24 }}>
+      <h1>ADA Shopping</h1>
+
+      <h2>Laptop</h2>
+      <p>Precio {priceInitial}$</p>
+
+      <h3>Ofertar</h3>
+      <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
+        {listPrice.map((p) => (
+          <button key={p} onClick={() => handleOfertPrice(p)}>
+            {p}$
+          </button>
+        ))}
+      </div>
+
+      <p data-testid="result">
+        {isOn
+          ? `Oferta aceptada con ${ofert}$`
+          : `Oferta denegada con ${ofert}$`}
+      </p>
+    </div>
+  );
 }
+
+// Exportar de ambas maneras para que el test nunca reciba undefined
+export default App;
+export { App };
